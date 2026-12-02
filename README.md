@@ -4,7 +4,7 @@ Veteriner klinikleri için SQLite 3 ile hazırlanmış ilişkisel veri tabanı t
 
 **Hazırlayan:** [SerpensCaudas](https://github.com/SerpensCaudas)
 
-10 tablo · 9 yabancı anahtar · 1 görünüm · 46 örnek kayıt · 12 örnek sorgu
+10 tablo · 9 yabancı anahtar · 1 görünüm · 56 örnek kayıt · 12 örnek sorgu
 
 ## ER Diyagramı
 

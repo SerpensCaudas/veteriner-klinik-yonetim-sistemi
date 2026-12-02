@@ -142,3 +142,37 @@ INSERT INTO Recete (Doz, SureGun, Adet, MuayeneNo, IlacNo) VALUES
  ('Günde 1 kez 2 ml',5,1,2,5),
  ('Günde 1 kez 0,2 ml',5,1,3,2),
  ('Her kulağa günde 2 kez 3 damla',10,1,5,4);
+-- Ek örnek veriler
+
+INSERT INTO Sahip (Ad, Soyad, Email, Telefon, Adres) VALUES
+ ('Elif','Aydın','elif@example.com','0500 000 00 01','Nilüfer, Bursa'),
+ ('Burak','Çelik','burak@example.com','0500 000 00 02','Muratpaşa, Antalya');
+
+INSERT INTO Tur (TurAdi) VALUES ('Tavşan');
+
+INSERT INTO Hayvan (Ad, Irk, Cinsiyet, DogumTarihi, MikroCipNo, SahipNo, TurNo) VALUES
+ ('Boncuk','British Shorthair','Dişi','2023-05-14','900100000000005',
+   (SELECT SahipNo FROM Sahip WHERE Email='elif@example.com'),
+   (SELECT TurNo FROM Tur WHERE TurAdi='Kedi')),
+ ('Tarçın','Hollanda Lop','Erkek','2025-03-08',NULL,
+   (SELECT SahipNo FROM Sahip WHERE Email='elif@example.com'),
+   (SELECT TurNo FROM Tur WHERE TurAdi='Tavşan')),
+ ('Zeus','Alman Kurdu','Erkek','2020-11-21','900100000000006',
+   (SELECT SahipNo FROM Sahip WHERE Email='burak@example.com'),
+   (SELECT TurNo FROM Tur WHERE TurAdi='Köpek'));
+
+INSERT INTO AsiKaydi (UygulamaTarihi, PartiNo, HayvanNo, AsiNo) VALUES
+ ('2026-11-25','KA-2026-131',
+   (SELECT HayvanNo FROM Hayvan WHERE MikroCipNo='900100000000005'),
+   (SELECT AsiNo FROM Asi WHERE AsiAdi='Karma Aşı (Kedi)')),
+ ('2026-11-27','KU-2026-052',
+   (SELECT HayvanNo FROM Hayvan WHERE MikroCipNo='900100000000006'),
+   (SELECT AsiNo FROM Asi WHERE AsiAdi='Kuduz Aşısı'));
+
+INSERT INTO Ilac (IlacAdi, Form, BirimFiyat, StokAdedi) VALUES
+ ('Göz Damlası','Damla',130,45);
+
+-- Max'in 700 TL borcuna 300 TL taksit
+INSERT INTO Odeme (Tarih, Tutar, OdemeYontemi, MuayeneNo) VALUES
+ ('2026-12-01',300,'Havale/EFT',3);
+
